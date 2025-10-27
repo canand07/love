@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Beautiful Girlfriend ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            animation: backgroundShift 15s ease infinite;
+        }
+
+        @keyframes backgroundShift {
+            0%, 100% {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            }
+            50% {
+                background: linear-gradient(135deg, #f093fb 0%, #667eea 50%, #764ba2 100%);
+            }
+        }
+
+        /* Floating hearts animation */
+        .heart {
+            position: fixed;
+            font-size: 24px;
+            animation: float 10s infinite;
+            opacity: 0;
+            pointer-events: none;
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.8));
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg) scale(1);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            50% {
+                transform: translateY(50vh) rotate(180deg) scale(1.5);
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        /* Butterflies */
+        .butterfly {
+            position: fixed;
+            font-size: 30px;
+            animation: butterfly-fly 20s infinite;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        @keyframes butterfly-fly {
+            0% {
+                transform: translate(0, 100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            25% {
+                transform: translate(30vw, 70vh) rotate(45deg);
+            }
+            50% {
+                transform: translate(60vw, 40vh) rotate(-45deg);
+            }
+            75% {
+                transform: translate(80vw, 60vh) rotate(90deg);
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translate(100vw, -20vh) rotate(180deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .timer-container {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 240, 245, 0.95));
+            border-radius: 30px;
+            padding: 40px;
+            margin-bottom: 50px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideUp 1s ease-out, float-timer 4s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes float-timer {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .timer-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 182, 193, 0.3), transparent);
+            animation: shimmer 4s infinite;
+        }
+
+        .timer-title {
+            font-size: 2em;
+            color: #764ba2;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+            animation: pulse 2s infinite;
+        }
+
+        .timer-date {
+            font-size: 1.2em;
+            color: #c06c84;
+            margin-bottom: 30px;
+            font-style: italic;
+            position: relative;
+            z-index: 1;
+        }
+
+        .timer-display {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .timer-box {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 20px;
+            padding: 25px 20px;
+            min-width: 120px;
+            box-shadow: 0 10px 30px rgba(118, 75, 162, 0.4);
+            animation: pop-in 0.6s ease-out backwards;
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .timer-box:hover {
+            transform: scale(1.1) rotate(2deg);
+        }
+
+        .timer-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: slide-shine 3s infinite;
+        }
+
+        @keyframes slide-shine {
+            0% { left: -100%; }
+            100% { left: 200%; }
+        }
+
+        .timer-box:nth-child(1) { animation-delay: 0.1s; }
+        .timer-box:nth-child(2) { animation-delay: 0.2s; }
+        .timer-box:nth-child(3) { animation-delay: 0.3s; }
+        .timer-box:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes pop-in {
+            0% {
+                transform: scale(0) rotate(180deg);
+                opacity: 0;
+            }
+            70% {
+                transform: scale(1.1) rotate(-10deg);
+            }
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        .timer-number {
+            font-size: 3em;
+            font-weight: bold;
+            color: white;
+            display: block;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            animation: number-flip 1s ease-in-out;
+        }
+
+        @keyframes number-flip {
+            0%, 100% { transform: rotateX(0deg); }
+            50% { transform: rotateX(180deg); }
+        }
+
+        .timer-label {
+            font-size: 1em;
+            color: #ffe6f0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 5px;
+            display: block;
+        }
+
+        .hearts-separator {
+            font-size: 1.5em;
+            color: #ff6b9d;
+            animation: heartbeat 1.5s infinite;
+            margin: 0 -10px;
+        }
+
+        h1 {
+            font-size: 3.5em;
+            color: white;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+            animation: rainbow 3s infinite, bounce 2s infinite;
+        }
+
+        @keyframes rainbow {
+            0%, 100% { color: #fff; }
+            25% { color: #ffb3d9; }
+            50% { color: #ffd9ec; }
+            75% { color: #ffe6f0; }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .subtitle {
+            font-size: 1.5em;
+            color: #ffe6f0;
+            font-style: italic;
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+            }
+            to {
+                text-shadow: 0 0 20px rgba(255, 255, 255, 1), 0 0 30px rgba(255, 182, 193, 0.8);
+            }
+        }
+
+        .quote-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 30px 0;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            transform: translateY(50px);
+            opacity: 0;
+            animation: slideUp 0.8s ease-out forwards;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .quote-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(118, 75, 162, 0.4);
+        }
+
+        .quote-card::before {
+            content: '"';
+            font-size: 120px;
+            color: rgba(118, 75, 162, 0.1);
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-family: Georgia, serif;
+            animation: rotate 10s infinite linear;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .quote-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                transform: translateX(-100%) translateY(-100%) rotate(45deg);
+            }
+            100% {
+                transform: translateX(100%) translateY(100%) rotate(45deg);
+            }
+        }
+
+        .quote-card:nth-child(2) { animation-delay: 0.2s; }
+        .quote-card:nth-child(3) { animation-delay: 0.4s; }
+        .quote-card:nth-child(4) { animation-delay: 0.6s; }
+        .quote-card:nth-child(5) { animation-delay: 0.8s; }
+        .quote-card:nth-child(6) { animation-delay: 1s; }
+
+        .quote-text {
+            font-size: 1.4em;
+            color: #333;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .quote-author {
+            text-align: right;
+            color: #764ba2;
+            font-size: 1.1em;
+            font-weight: bold;
+            animation: fadeIn 2s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .special-message {
+            background: linear-gradient(135deg, #ff6b9d 0%, #c06c84 100%);
+            color: white;
+            text-align: center;
+            padding: 60px 40px;
+            border-radius: 20px;
+            margin: 50px 0;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+            animation: slideUp 1s ease-out 1.2s backwards, pulse-glow 2s infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+            }
+            50% {
+                box-shadow: 0 15px 80px rgba(255, 107, 157, 0.6), 0 0 50px rgba(255, 255, 255, 0.3);
+            }
+        }
+
+        .special-message::before {
+            content: '💕';
+            position: absolute;
+            font-size: 200px;
+            opacity: 0.1;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: spin 20s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        .special-message h2 {
+            font-size: 3em;
+            margin-bottom: 30px;
+            animation: heartbeat 1.5s infinite;
+            position: relative;
+            z-index: 1;
+        }
+
+        .special-message p {
+            font-size: 1.5em;
+            line-height: 2;
+            position: relative;
+            z-index: 1;
+            animation: slideInLeft 1s ease-out backwards;
+        }
+
+        .special-message p:nth-child(3) { animation-delay: 0.2s; }
+        .special-message p:nth-child(4) { animation-delay: 0.4s; }
+        .special-message p:nth-child(5) { animation-delay: 0.6s; }
+        .special-message p:nth-child(6) { animation-delay: 0.8s; }
+
+        @keyframes slideInLeft {
+            from {
+                transform: translateX(-100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            10%, 30% { transform: scale(1.2); }
+            20%, 40% { transform: scale(1); }
+        }
+
+        .sparkle {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            animation: sparkle 2s infinite;
+            pointer-events: none;
+            box-shadow: 0 0 10px white;
+        }
+
+        @keyframes sparkle {
+            0%, 100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(2);
+            }
+        }
+
+        /* Shooting stars */
+        .shooting-star {
+            position: fixed;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 10px white;
+            animation: shoot 3s linear;
+            pointer-events: none;
+        }
+
+        @keyframes shoot {
+            0% {
+                transform: translateX(0) translateY(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(300px) translateY(300px);
+                opacity: 0;
+            }
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: white;
+            font-size: 1.2em;
+            animation: fadeInDown 1s ease-out 1.5s backwards;
+        }
+
+        footer p {
+            animation: float-text 3s ease-in-out infinite;
+        }
+
+        @keyframes float-text {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>To The Most Beautiful Girl in the World ❤️</h1>
+            <p class="subtitle">My Best Girlfriend, My Everything</p>
+        </header>
+
+        <div class="timer-container">
+            <h2 class="timer-title">💕 Our Love Story 💕</h2>
+            <p class="timer-date">Since July 1, 2025 at 12:20 AM</p>
+            <div class="timer-display">
+                <div class="timer-box">
+                    <span class="timer-number" id="days">0</span>
+                    <span class="timer-label">Days</span>
+                </div>
+                <span class="hearts-separator">❤️</span>
+                <div class="timer-box">
+                    <span class="timer-number" id="hours">0</span>
+                    <span class="timer-label">Hours</span>
+                </div>
+                <span class="hearts-separator">💕</span>
+                <div class="timer-box">
+                    <span class="timer-number" id="minutes">0</span>
+                    <span class="timer-label">Minutes</span>
+                </div>
+                <span class="hearts-separator">💖</span>
+                <div class="timer-box">
+                    <span class="timer-number" id="seconds">0</span>
+                    <span class="timer-label">Seconds</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="quote-card">
+            <p class="quote-text">You are the sunshine that brightens my darkest days. Every moment with you feels like a beautiful dream I never want to wake up from.</p>
+            <p class="quote-author">— With all my love</p>
+        </div>
+
+        <div class="quote-card">
+            <p class="quote-text">In a world full of temporary things, you are a perpetual feeling. Your smile is my favorite notification, and your happiness is my greatest mission.</p>
+            <p class="quote-author">— Forever yours</p>
+        </div>
+
+        <div class="quote-card">
+            <p class="quote-text">Thank you for being patient with me, for understanding me when I'm difficult, and for loving me even when I don't deserve it. You're the best thing that's ever happened to me.</p>
+            <p class="quote-author">— Grateful every day</p>
+        </div>
+
+        <div class="special-message">
+            <h2>I LOVE YOU ❤️</h2>
+            <p>You are incredible, amazing, and absolutely perfect just the way you are.</p>
+            <p>Thank you for being you.</p>
+            <p>Thank you for being mine.</p>
+            <p>Thank you for making every day an adventure.</p>
+            <p><strong>You are my world, my love, my everything.</strong></p>
+        </div>
+
+        <div class="quote-card">
+            <p class="quote-text">Your laugh is my favorite sound, your smile is my favorite sight, and your love is my favorite feeling. I appreciate everything you do for us and for me.</p>
+            <p class="quote-author">— Your biggest fan</p>
+        </div>
+
+        <div class="quote-card">
+            <p class="quote-text">Every love story is beautiful, but ours is my favorite. Thank you for choosing me, for supporting me, and for being the incredible woman you are.</p>
+            <p class="quote-author">— Yours always and forever</p>
+        </div>
+
+        <footer>
+            <p>Made with infinite love, just for you 💕</p>
+            <p style="margin-top: 15px; font-size: 1.1em;">— By Anand</p>
+        </footer>
+    </div>
+
+    <script>
+        // Relationship Timer
+        function updateTimer() {
+            const startDate = new Date('2025-07-01T00:20:00');
+            const now = new Date();
+            const diff = now - startDate;
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            const daysEl = document.getElementById('days');
+            const hoursEl = document.getElementById('hours');
+            const minutesEl = document.getElementById('minutes');
+            const secondsEl = document.getElementById('seconds');
+
+            // Add flip animation on change
+            if (daysEl.textContent !== days.toString()) {
+                daysEl.style.animation = 'none';
+                setTimeout(() => { daysEl.style.animation = 'number-flip 0.6s ease-in-out'; }, 10);
+                daysEl.textContent = days;
+            }
+            if (hoursEl.textContent !== hours.toString()) {
+                hoursEl.style.animation = 'none';
+                setTimeout(() => { hoursEl.style.animation = 'number-flip 0.6s ease-in-out'; }, 10);
+                hoursEl.textContent = hours;
+            }
+            if (minutesEl.textContent !== minutes.toString()) {
+                minutesEl.style.animation = 'none';
+                setTimeout(() => { minutesEl.style.animation = 'number-flip 0.6s ease-in-out'; }, 10);
+                minutesEl.textContent = minutes;
+            }
+            if (secondsEl.textContent !== seconds.toString()) {
+                secondsEl.style.animation = 'none';
+                setTimeout(() => { secondsEl.style.animation = 'number-flip 0.6s ease-in-out'; }, 10);
+                secondsEl.textContent = seconds;
+            }
+        }
+
+        updateTimer();
+        setInterval(updateTimer, 1000);
+
+        // Create floating hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            const hearts = ['❤️', '💕', '💖', '💗', '💓', '💝'];
+            heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 15000);
+        }
+
+        for(let i = 0; i < 20; i++) {
+            setTimeout(createHeart, i * 500);
+        }
+
+        setInterval(createHeart, 2000);
+
+        // Create butterflies
+        function createButterfly() {
+            const butterfly = document.createElement('div');
+            butterfly.className = 'butterfly';
+            butterfly.innerHTML = '🦋';
+            butterfly.style.top = Math.random() * 100 + '%';
+            butterfly.style.animationDuration = (Math.random() * 10 + 15) + 's';
+            document.body.appendChild(butterfly);
+
+            setTimeout(() => butterfly.remove(), 25000);
+        }
+
+        for(let i = 0; i < 5; i++) {
+            setTimeout(createButterfly, i * 3000);
+        }
+
+        setInterval(createButterfly, 8000);
+
+        // Create sparkles
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = Math.random() * 100 + '%';
+            sparkle.style.top = Math.random() * 100 + '%';
+            sparkle.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(sparkle);
+
+            setTimeout(() => sparkle.remove(), 2000);
+        }
+
+        setInterval(createSparkle, 200);
+
+        // Create shooting stars
+        function createShootingStar() {
+            const star = document.createElement('div');
+            star.className = 'shooting-star';
+            star.style.left = Math.random() * 50 + '%';
+            star.style.top = Math.random() * 50 + '%';
+            document.body.appendChild(star);
+
+            setTimeout(() => star.remove(), 3000);
+        }
+
+        setInterval(createShootingStar, 4000);
+
+        // Add hover effect sounds (visual feedback)
+        document.querySelectorAll('.quote-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.background = 'linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(255, 240, 245, 0.98))';
+            });
+            card.addEventListener('mouseleave', function() {
+                this.style.background = 'rgba(255, 255, 255, 0.95)';
+            });
+        });
+    </script>
+</body>
+</html>
